@@ -36,6 +36,7 @@ import { SettingsPageMobile } from "../settings/SettingsPageMobile";
 import { ProfilePage } from "../settings/ProfilePage";
 import { SettingsPage } from "../settings/SettingsPage";
 import {
+  CONFIGURATION_DEFAULTS_STORE_KEY,
   CONFIGURATION_STORE_KEY,
   type ConfigurationContextValue,
 } from "./ConfigurationContext";
@@ -150,21 +151,26 @@ export const CRM = ({
   }, [disableTelemetry]);
 
   // Seed the store with CRM prop values if not already stored
-  // (backwards compatibility for prop-based config)
+  // (backwards compatibility for prop-based config), and record them as the
+  // defaults of this version: the configuration loader falls back to them
+  // when the database has no saved configuration, so a new version's defaults
+  // replace those an older version left in the browser
   useEffect(() => {
+    const defaults = {
+      companySectors,
+      currency,
+      dealCategories,
+      dealPipelineStatuses,
+      dealStages,
+      noteStatuses,
+      taskTypes,
+      title,
+      darkModeLogo,
+      lightModeLogo,
+    } satisfies ConfigurationContextValue;
+    store.setItem(CONFIGURATION_DEFAULTS_STORE_KEY, defaults);
     if (!store.getItem(CONFIGURATION_STORE_KEY)) {
-      store.setItem(CONFIGURATION_STORE_KEY, {
-        companySectors,
-        currency,
-        dealCategories,
-        dealPipelineStatuses,
-        dealStages,
-        noteStatuses,
-        taskTypes,
-        title,
-        darkModeLogo,
-        lightModeLogo,
-      } satisfies ConfigurationContextValue);
+      store.setItem(CONFIGURATION_STORE_KEY, defaults);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store]);

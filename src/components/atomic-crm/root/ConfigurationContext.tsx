@@ -5,6 +5,9 @@ import type { DealStage, LabeledValue, NoteStatus } from "../types";
 import { defaultConfiguration } from "./defaultConfiguration";
 
 export const CONFIGURATION_STORE_KEY = "app.configuration";
+// Configuration built from the code and the <CRM> props of the running
+// version, used whenever no configuration was saved in the database
+export const CONFIGURATION_DEFAULTS_STORE_KEY = "app.configuration.defaults";
 
 export interface ConfigurationContextValue {
   companySectors: LabeledValue[];
