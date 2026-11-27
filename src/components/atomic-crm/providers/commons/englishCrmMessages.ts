@@ -399,6 +399,7 @@ export const englishCrmMessages = {
         farm: "Farm",
         subdivision: "Subdivision",
         country_house: "Country house",
+        duplex: "Duplex",
         other: "Other",
       },
       operations: {

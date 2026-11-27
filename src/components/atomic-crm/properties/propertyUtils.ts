@@ -11,6 +11,7 @@ export const PROPERTY_TYPES = [
   "farm",
   "subdivision",
   "country_house",
+  "duplex",
   "other",
 ];
 export const PROPERTY_OPERATIONS = ["sale", "rent"];

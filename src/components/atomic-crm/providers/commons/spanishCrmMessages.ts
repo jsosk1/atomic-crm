@@ -403,6 +403,7 @@ export const spanishCrmMessages = {
         farm: "Campo",
         subdivision: "Loteamiento",
         country_house: "Casa quinta",
+        duplex: "Dúplex",
         other: "Otro",
       },
       operations: {

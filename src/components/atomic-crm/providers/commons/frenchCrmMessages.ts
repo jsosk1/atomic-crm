@@ -404,6 +404,7 @@ export const frenchCrmMessages = {
         farm: "Exploitation agricole",
         subdivision: "Lotissement",
         country_house: "Maison de campagne",
+        duplex: "Duplex",
         other: "Autre",
       },
       operations: {
