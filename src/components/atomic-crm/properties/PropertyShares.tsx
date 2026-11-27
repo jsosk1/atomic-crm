@@ -30,6 +30,7 @@ import { contactOptionText } from "../misc/ContactOption";
 import { DateTextInput } from "../misc/DateTextInput";
 import type { PropertyShare } from "../types";
 import { formatShareDate } from "./propertyUtils";
+import { PropertyPickerInput } from "./PropertyPickerInput";
 import { ShareVisit } from "./ShareVisit";
 
 type ShareTarget =
@@ -84,7 +85,12 @@ export const PropertySharesList = (target: ShareTarget) => {
           </RecordContextProvider>
         ))}
       </div>
-      <ShareDialog open={open} onOpenChange={setOpen} target={target} />
+      <ShareDialog
+        open={open}
+        onOpenChange={setOpen}
+        target={target}
+        sharedPropertyIds={shares?.map((share) => share.property_id) ?? []}
+      />
     </div>
   );
 };
@@ -164,10 +170,12 @@ const ShareDialog = ({
   open,
   onOpenChange,
   target,
+  sharedPropertyIds,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   target: ShareTarget;
+  sharedPropertyIds: Identifier[];
 }) => {
   const translate = useTranslate();
   const notify = useNotify();
@@ -219,14 +227,12 @@ const ShareDialog = ({
                   />
                 </ReferenceInput>
               ) : (
-                <ReferenceInput source="property_id" reference="properties">
-                  <AutocompleteInput
-                    label="resources.property_shares.fields.property_id"
-                    optionText="title"
-                    validate={required()}
-                    helperText={false}
-                  />
-                </ReferenceInput>
+                <PropertyPickerInput
+                  source="property_id"
+                  label="resources.property_shares.fields.property_id"
+                  excludedIds={sharedPropertyIds}
+                  validate={required()}
+                />
               )}
               <DateTextInput
                 source="shared_at"

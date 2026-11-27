@@ -453,6 +453,11 @@ export const englishCrmMessages = {
       mark_visit: "Record visit",
       edit_visit: "Edit visit",
       clear_visit: "Not visited",
+      picker: {
+        search: "Search by name or neighborhood",
+        no_match: "No property matches the search",
+        none_available: "No properties left to share with this contact",
+      },
       no_date: "No date",
       visit_saved: "Visit saved",
     },

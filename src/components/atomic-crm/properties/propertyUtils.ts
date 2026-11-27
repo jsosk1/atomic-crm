@@ -1,5 +1,7 @@
 import { format } from "date-fns";
-import { useTranslate } from "ra-core";
+import { type Identifier, useTranslate } from "ra-core";
+
+import type { Property } from "../types";
 
 export const PROPERTY_TYPES = [
   "house",
@@ -75,3 +77,33 @@ export const generatePropertyCode = () =>
   Array.from({ length: 6 }, () =>
     String.fromCharCode(65 + Math.floor(Math.random() * 26)),
   ).join("");
+
+const normalize = (value: string | null | undefined) =>
+  (value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+/**
+ * Properties that can still be offered, sorted by title, keeping those whose
+ * title or neighborhood contains the search text (ignoring case and accents).
+ */
+export const filterPropertiesForPicker = (
+  properties: Property[],
+  excludedIds: Identifier[],
+  search: string,
+): Property[] => {
+  const excluded = new Set(excludedIds.map(String));
+  const needle = normalize(search.trim());
+  return properties
+    .filter((property) => !excluded.has(String(property.id)))
+    .filter(
+      (property) =>
+        !needle ||
+        normalize(property.title).includes(needle) ||
+        normalize(property.neighborhood).includes(needle),
+    )
+    .sort((a, b) =>
+      a.title.localeCompare(b.title, "es", { sensitivity: "base" }),
+    );
+};

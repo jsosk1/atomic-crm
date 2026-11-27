@@ -457,6 +457,12 @@ export const spanishCrmMessages = {
       mark_visit: "Registrar visita",
       edit_visit: "Editar visita",
       clear_visit: "No la visitó",
+      picker: {
+        search: "Buscar por nombre o barrio",
+        no_match: "Ninguna propiedad coincide con la búsqueda",
+        none_available:
+          "No quedan propiedades para compartir con este contacto",
+      },
       no_date: "Sin fecha",
       visit_saved: "Visita guardada",
     },

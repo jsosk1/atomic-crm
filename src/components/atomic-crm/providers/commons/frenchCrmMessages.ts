@@ -458,6 +458,11 @@ export const frenchCrmMessages = {
       mark_visit: "Enregistrer la visite",
       edit_visit: "Modifier la visite",
       clear_visit: "Pas visité",
+      picker: {
+        search: "Rechercher par nom ou quartier",
+        no_match: "Aucun bien ne correspond à la recherche",
+        none_available: "Plus aucun bien à partager avec ce contact",
+      },
       no_date: "Sans date",
       visit_saved: "Visite enregistrée",
     },
