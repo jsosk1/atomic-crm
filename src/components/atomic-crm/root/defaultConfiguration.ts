@@ -26,16 +26,24 @@ export const defaultCompanySectors = [
   { value: "utilities", label: "Utilities" },
 ];
 
+// Real estate sales funnel. Some steps repeat (a lead may need several rounds
+// of conversation and options), so they get their own numbered stage.
 export const defaultDealStages = [
-  { value: "opportunity", label: "Oportunidad" },
-  { value: "proposal-sent", label: "Propuesta enviada" },
-  { value: "in-negociation", label: "En negociación" },
-  { value: "won", label: "Ganada" },
-  { value: "lost", label: "Perdida" },
-  { value: "delayed", label: "Postergada" },
+  { value: "incoming-leads", label: "Leads entrantes" },
+  { value: "first-contact", label: "Contacto inicial y envío de opciones" },
+  { value: "conversation-1", label: "Responde, conversa, consulta" },
+  { value: "more-options-1", label: "Envío de otras opciones" },
+  { value: "conversation-2", label: "Responde, conversa, consulta (2)" },
+  { value: "more-options-2", label: "Envío de otras opciones (2)" },
+  { value: "visit", label: "Visita" },
+  { value: "follow-up", label: "Seguimiento" },
+  { value: "more-options-3", label: "Envío de más opciones" },
+  { value: "negotiation", label: "Negociación" },
+  { value: "cooling", label: "Enfría" },
+  { value: "closed", label: "Cierra" },
 ];
 
-export const defaultDealPipelineStatuses = ["won"];
+export const defaultDealPipelineStatuses = ["closed"];
 
 export const defaultDealCategories = [
   { value: "other", label: "Otra" },
