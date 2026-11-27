@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
 test.describe("admin filtering by account manager", () => {
-  test.beforeEach(async ({ createSales, createCompany, createContact }) => {
+  test.beforeEach(async ({ createSales, createContact }) => {
     const admin = await createSales({
       administrator: true,
       email: "john@doe.com",
@@ -17,13 +17,7 @@ test.describe("admin filtering by account manager", () => {
       password: "password",
     });
 
-    const company = await createCompany({
-      name: "Smith Corp",
-      salesId: admin.id,
-    });
-
     await createContact({
-      company_id: company.id,
       first_name: "Ada",
       last_name: "Lovelace",
       sales_id: admin.id,
@@ -31,7 +25,6 @@ test.describe("admin filtering by account manager", () => {
     });
 
     await createContact({
-      company_id: company.id,
       first_name: "Grace",
       last_name: "Hopper",
       sales_id: teammate.id,
@@ -46,30 +39,30 @@ test.describe("admin filtering by account manager", () => {
   }) => {
     await page.goto("/");
     await page.getByLabel("Email").fill("john@doe.com");
-    await page.getByLabel("Password").fill("password");
-    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.getByLabel("Contraseña").fill("password");
+    await page.getByRole("button", { name: "Iniciar sesión" }).click();
 
     await menu.goToContacts();
     await expect(page.getByText("Ada Lovelace")).toBeVisible();
     await expect(page.getByText("Grace Hopper")).toBeVisible();
 
     if (isMobile) {
-      await page.getByRole("button", { name: "Add filter" }).click();
+      await page.getByRole("button", { name: "Agregar filtro" }).click();
     }
     await page.getByRole("button", { name: "Marie Curie" }).click();
     if (isMobile) {
-      await page.getByRole("button", { name: "Confirm" }).click();
+      await page.getByRole("button", { name: "Confirmar" }).click();
     }
 
     await expect(page.getByText("Grace Hopper")).toBeVisible();
     await expect(page.getByText("Ada Lovelace")).toBeHidden();
 
     if (isMobile) {
-      await page.getByRole("button", { name: "Add filter" }).click();
+      await page.getByRole("button", { name: "Agregar filtro" }).click();
     }
     await page.getByRole("button", { name: "Marie Curie" }).click();
     if (isMobile) {
-      await page.getByRole("button", { name: "Confirm" }).click();
+      await page.getByRole("button", { name: "Confirmar" }).click();
     }
 
     await expect(page.getByText("Ada Lovelace")).toBeVisible();
@@ -83,17 +76,17 @@ test.describe("admin filtering by account manager", () => {
   }) => {
     await page.goto("/");
     await page.getByLabel("Email").fill("marie@curie.com");
-    await page.getByLabel("Password").fill("password");
-    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.getByLabel("Contraseña").fill("password");
+    await page.getByRole("button", { name: "Iniciar sesión" }).click();
 
     await menu.goToContacts();
     await expect(page.getByText("Grace Hopper")).toBeVisible();
 
     if (isMobile) {
-      await page.getByRole("button", { name: "Add filter" }).click();
+      await page.getByRole("button", { name: "Agregar filtro" }).click();
     }
     await expect(
-      page.getByRole("button", { name: "Me", exact: true }),
+      page.getByRole("button", { name: "Yo", exact: true }),
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "John Doe" })).toBeHidden();
   });

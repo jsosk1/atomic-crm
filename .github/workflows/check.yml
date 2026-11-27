@@ -111,8 +111,13 @@ jobs:
         run: npx playwright install --with-deps chromium-headless-shell 1>/dev/null
       - name: Install wait-on and serve
         run: npm install -g wait-on serve
+      - name: ⚙️ Setup supabase
+        uses: supabase/setup-cli@v1
+        with:
+            # The latest CLI rejects supabase/config.toml (inbucket section)
+            version: 2.58.5
       - name: Run Playwright tests
-        run: make test-e2e-ci
+        run: make test-e2e-ci SUPABASE=supabase
 
     build:
         name: 🔨 Build

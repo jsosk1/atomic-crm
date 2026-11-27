@@ -170,9 +170,7 @@ describe("DataImportButton", () => {
     expect(companies[0].size).toBe(50);
   });
 
-  it("hides a resource the running app does not register", async () => {
-    // The mobile app has no deals screens, so importing deals would create
-    // records the user could never see.
+  it("offers deals on mobile, which has deal screens", async () => {
     mockIsMobile.mockReturnValue(true);
     const screen = await render(<AllResources />);
 
@@ -181,16 +179,16 @@ describe("DataImportButton", () => {
     const options = screen.getByRole("listbox");
 
     await expect.element(options.getByText("Contacts")).toBeVisible();
-    await expect.element(options.getByText("Deals")).not.toBeInTheDocument();
+    await expect.element(options.getByText("Deals")).toBeVisible();
   });
 
-  it("renders nothing for a resource the running app does not register", async () => {
+  it("renders the deal import button on mobile", async () => {
     mockIsMobile.mockReturnValue(true);
     const screen = await render(<SingleResource resource="deals" />);
 
     await expect
       .element(screen.getByRole("button", { name: "Import CSV" }))
-      .not.toBeInTheDocument();
+      .toBeVisible();
   });
 
   it("imports deals, reusing one company and defaulting a missing stage", async () => {
@@ -198,8 +196,8 @@ describe("DataImportButton", () => {
       {
         name: "New website",
         company: "Acme",
-        category: "Website design",
-        stage: "Proposal Sent",
+        category: "Diseño web",
+        stage: "Propuesta enviada",
         amount: "12000",
         expected_closing_date: "2026-09-30",
       },
@@ -233,9 +231,9 @@ describe("DataImportButton", () => {
     const { dataProvider, screen } = await renderImport(
       useDealImport,
       [
-        { name: "First", stage: "Opportunity" },
-        { name: "Second", stage: "Opportunity" },
-        { name: "Other column", stage: "Proposal Sent" },
+        { name: "First", stage: "Oportunidad" },
+        { name: "Second", stage: "Oportunidad" },
+        { name: "Other column", stage: "Propuesta enviada" },
       ],
       {
         deals: [
@@ -282,7 +280,7 @@ describe("DataImportButton", () => {
       .upload(
         csvFile("deals.csv", [
           "name,company,stage,amount,expected_closing_date",
-          "New website,Acme,Proposal Sent,4500.50,2026-09-30",
+          "New website,Acme,Propuesta enviada,4500.50,2026-09-30",
         ]),
       );
     await screen.getByRole("button", { name: "Start import" }).click();

@@ -5,89 +5,71 @@ test("user onboarding", async ({ page, isMobile, menu, dismissToast }) => {
 
   // Expect a title "to contain" a substring.
   await expect(page).toHaveTitle(/Atomic CRM/);
-  await expect(page.getByText("Welcome to Atomic CRM")).toBeVisible();
+  await expect(page.getByText("Bienvenido a tu CRM")).toBeVisible();
 
-  await page.getByLabel("First name").fill("John");
-  await page.getByLabel("Last name").fill("Doe");
+  await page.getByLabel("Nombre").fill("John");
+  await page.getByLabel("Apellido").fill("Doe");
   await page.getByLabel("Email").fill("john@doe.com");
-  await page.getByLabel("Password").fill("password");
-  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByLabel("Contraseña").fill("password");
+  await page.getByRole("button", { name: "Crear cuenta" }).click();
 
-  await expect(page.getByText("What's next?")).toBeVisible();
-  await expect(page.getByText("1/3 done")).toBeVisible();
-  await expect(page.getByText("Install Atomic CRM")).toBeVisible();
-  await expect(page.getByText("Add your first contact")).toBeVisible();
-  await expect(page.getByText("Add your first note")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Import data" })).toBeVisible();
+  await expect(page.getByText("¿Qué sigue?")).toBeVisible();
+  await expect(page.getByText("1/3 listos")).toBeVisible();
+  await expect(page.getByText("Instalar el CRM")).toBeVisible();
+  await expect(page.getByText("Agregá tu primer contacto")).toBeVisible();
+  await expect(page.getByText("Agregá tu primera nota")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Importar datos" }),
+  ).toBeVisible();
 
   await page
-    .getByRole(isMobile ? "button" : "link", { name: "Add contact" })
+    .getByRole(isMobile ? "button" : "link", { name: "Agregar contacto" })
     .click();
   await page.waitForLoadState("networkidle");
-  await page.getByLabel("She/Her").click();
-  await page.getByLabel("First name").fill("Jane");
-  await page.getByLabel("Last name").fill("Smith");
-  await page.getByLabel("Title").fill("CEO");
-  await page.getByLabel("Company").click();
-  await page.getByPlaceholder("Search").fill("Smith Corp");
-  await page.getByText("Create Smith Corp").click();
+  await page.getByLabel("Nombre *", { exact: true }).fill("Jane");
+  await page.getByLabel("Apellido *", { exact: true }).fill("Smith");
+  await page.getByLabel("Profesión").fill("CEO");
+  await page.getByLabel("Empresa / lugar de trabajo").fill("Smith Corp");
+  await page.getByRole("textbox", { name: "Email" }).fill("jane@smithcorp.com");
   await page
-    .getByRole("group", { name: "Email addresses" })
-    .getByRole("textbox", { name: "Email" })
-    .fill("jane@smithcorp.com");
-  await page
-    .getByRole("group", { name: "Email addresses" })
-    .getByRole("button", { name: "Add" })
-    .click();
-
-  await page
-    .getByRole("group", { name: "Phone numbers" })
-    .getByRole("textbox", { name: "Phone number" })
+    .getByRole("textbox", { name: "Número de celular" })
     .fill("+1234567890");
-  await page
-    .getByRole("group", { name: "Phone numbers" })
-    .getByRole("button", { name: "Add" })
-    .click();
+  await page.getByLabel("Fuente").click();
+  await page.getByRole("option", { name: "Referido" }).click();
 
-  await page
-    .getByLabel("LinkedIn URL")
-    .fill("https://www.linkedin.com/in/jane-smith");
+  await page.getByRole("button", { name: "Guardar" }).click();
 
-  await page
-    .getByLabel("Background info (bio, how you met, etc)")
-    .fill("Met at a conference.");
-
-  await page.getByLabel("Has newsletter").check();
-
-  await expect(page.getByLabel("Account manager *")).toHaveText("John Doe");
-
-  await page.getByRole("button", { name: "Save" }).click();
-
-  await dismissToast("Element created");
+  await dismissToast("Elemento creado");
 
   await expect(page.locator(isMobile ? "h2" : "h5")).toHaveText("Jane Smith");
-  await expect(page.getByText("CEO at Smith Corp")).toBeVisible();
+  if (isMobile) {
+    await page.getByRole("tab", { name: "Detalles" }).click();
+  }
+  await expect(page.getByText("Fuente: Referido")).toBeVisible();
+  await expect(page.getByText("Smith Corp")).toBeVisible();
 
   await menu.goToDashboard();
   await page.waitForLoadState("networkidle");
 
-  await expect(page.getByText("2/3 done")).toBeVisible();
+  await expect(page.getByText("2/3 listos")).toBeVisible();
 
   await page
-    .getByRole(isMobile ? "button" : "link", { name: "Add note" })
+    .getByRole(isMobile ? "button" : "link", { name: "Agregar nota" })
     .click();
 
   await page.waitForLoadState("networkidle");
 
-  await page.getByPlaceholder("Add a note").fill("This is a note about Jane.");
   await page
-    .getByRole("button", { name: isMobile ? "Save" : "Add this note" })
+    .getByPlaceholder("Agregar una nota")
+    .fill("This is a note about Jane.");
+  await page
+    .getByRole("button", { name: isMobile ? "Guardar" : "Agregar esta nota" })
     .click();
 
-  await dismissToast("Note added");
+  await dismissToast("Nota agregada");
 
   await expect(
-    page.getByText(isMobile ? "Me" : "You added a note", { exact: false }),
+    page.getByText(isMobile ? "Yo" : "Agregaste una nota", { exact: false }),
   ).toBeVisible();
   await expect(page.getByText("This is a note about Jane.")).toBeVisible();
 
@@ -95,16 +77,12 @@ test("user onboarding", async ({ page, isMobile, menu, dismissToast }) => {
 
   await page.waitForLoadState("networkidle");
 
-  await expect(page.getByText("Latest Activity")).toBeVisible();
+  await expect(page.getByText("Actividad reciente")).toBeVisible();
   await expect(
-    page.getByText("Latest Activity").locator("xpath=../.."),
-  ).toHaveText(/You added company Smith Corp today at/);
+    page.getByText("Actividad reciente").locator("xpath=../.."),
+  ).toHaveText(/Agregaste a Jane Smith hoy a las/);
 
   await expect(
-    page.getByText("Latest Activity").locator("xpath=../.."),
-  ).toHaveText(/You added Jane Smith to Smith Corp today at/);
-
-  await expect(
-    page.getByText("Latest Activity").locator("xpath=../.."),
-  ).toHaveText(/You added a note about Jane Smith today at/);
+    page.getByText("Actividad reciente").locator("xpath=../.."),
+  ).toHaveText(/Agregaste una nota sobre Jane Smith hoy a las/);
 });
