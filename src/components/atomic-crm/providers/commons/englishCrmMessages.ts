@@ -452,6 +452,7 @@ export const englishCrmMessages = {
       mark_visit: "Record visit",
       edit_visit: "Edit visit",
       clear_visit: "Not visited",
+      no_date: "No date",
       visit_saved: "Visit saved",
     },
     tags: {

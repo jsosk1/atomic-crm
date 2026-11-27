@@ -175,7 +175,7 @@ export type Property = {
 export type PropertyShare = {
   property_id: Identifier;
   contact_id: Identifier;
-  shared_at: string;
+  shared_at?: string | null;
   comment?: string | null;
   sales_id?: Identifier | null;
   created_at: string;

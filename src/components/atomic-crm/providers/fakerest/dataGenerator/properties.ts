@@ -73,7 +73,7 @@ export const generatePropertyShares = (db: Db): PropertyShare[] =>
       id,
       property_id: random.arrayElement(db.properties).id,
       contact_id: random.arrayElement(db.contacts).id,
-      shared_at: shared_at.split("T")[0],
+      shared_at: datatype.boolean() ? shared_at.split("T")[0] : null,
       comment: datatype.boolean() ? lorem.sentence() : null,
       sales_id: random.arrayElement(db.sales).id,
       created_at: shared_at,

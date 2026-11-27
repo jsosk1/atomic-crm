@@ -29,7 +29,7 @@ import {
 import { contactOptionText } from "../misc/ContactOption";
 import { DateTextInput } from "../misc/DateTextInput";
 import type { PropertyShare } from "../types";
-import { formatShareDate, getTodayISODate } from "./propertyUtils";
+import { formatShareDate } from "./propertyUtils";
 import { ShareVisit } from "./ShareVisit";
 
 type ShareTarget =
@@ -136,7 +136,9 @@ const ShareItem = ({
           )}
         </div>
         <div className="text-sm text-muted-foreground">
-          {formatShareDate(share.shared_at)}
+          {share.shared_at
+            ? formatShareDate(share.shared_at)
+            : translate("resources.property_shares.no_date")}
         </div>
         {share.comment && (
           <p className="text-sm whitespace-pre-line mt-1">{share.comment}</p>
@@ -200,7 +202,6 @@ const ShareDialog = ({
             <Form
               defaultValues={{
                 ...target,
-                shared_at: getTodayISODate(),
                 sales_id: identity?.id,
               }}
               className="flex flex-col gap-4"
@@ -230,7 +231,6 @@ const ShareDialog = ({
               <DateTextInput
                 source="shared_at"
                 label="resources.property_shares.fields.shared_at"
-                validate={required()}
                 helperText={false}
               />
               <DateTextInput
