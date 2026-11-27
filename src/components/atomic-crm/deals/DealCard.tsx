@@ -1,13 +1,15 @@
 import { Draggable } from "@hello-pangea/dnd";
-import { useRedirect, RecordContextProvider } from "ra-core";
-import { ReferenceField } from "@/components/admin/reference-field";
-import { NumberField } from "@/components/admin/number-field";
-import { SelectField } from "@/components/admin/select-field";
+import { format } from "date-fns";
+import {
+  RecordContextProvider,
+  useGetManyAggregate,
+  useRedirect,
+} from "ra-core";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { CompanyAvatar } from "../companies/CompanyAvatar";
-import { useConfigurationContext } from "../root/ConfigurationContext";
-import type { Deal } from "../types";
+import { TagsList } from "../contacts/TagsList";
+import type { Contact, Deal } from "../types";
+import { useFormatDealAmount } from "./useFormatDealAmount";
 
 export const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
   if (!deal) return null;
@@ -30,8 +32,15 @@ export const DealCardContent = ({
   snapshot?: any;
   deal: Deal;
 }) => {
-  const { dealCategories, currency } = useConfigurationContext();
   const redirect = useRedirect();
+  const formatAmount = useFormatDealAmount();
+  const contactId = deal.contact_ids?.[0];
+  const { data: contacts } = useGetManyAggregate<Contact>(
+    "contacts",
+    { ids: contactId != null ? [contactId] : [] },
+    { enabled: contactId != null },
+  );
+  const contact = contacts?.[0];
   const handleClick = () => {
     redirect(`/deals/${deal.id}/show`, undefined, undefined, undefined, {
       _scrollToTop: false,
@@ -46,59 +55,45 @@ export const DealCardContent = ({
       ref={provided?.innerRef}
       onClick={handleClick}
     >
-      <RecordContextProvider value={deal}>
-        <Card
-          className={`py-3 transition-all duration-200 ${
-            snapshot?.isDragging
-              ? "opacity-90 transform rotate-1 shadow-lg"
-              : "shadow-sm hover:shadow-md"
-          }`}
-        >
-          <CardContent className="px-3 flex flex-col">
-            <div className="flex-1 flex">
-              <p className="flex-1 text-sm font-medium mb-2">
-                {deal.company_id != null && (
-                  <>
-                    <ReferenceField
-                      source="company_id"
-                      reference="companies"
-                      link={false}
-                    />
-                    {" - "}
-                  </>
+      <Card
+        className={`py-3 transition-all duration-200 ${
+          snapshot?.isDragging
+            ? "opacity-90 transform rotate-1 shadow-lg"
+            : "shadow-sm hover:shadow-md"
+        }`}
+      >
+        <CardContent className="px-3">
+          <div className="min-w-0">
+            {contact && (
+              <div className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
+                <span className="truncate">
+                  {contact.first_name} {contact.last_name}
+                </span>
+                {contact.last_seen && (
+                  <span className="shrink-0">
+                    {format(new Date(contact.last_seen), "dd/MM/yyyy")}
+                  </span>
                 )}
-                {deal.name}
-              </p>
-              <ReferenceField
-                source="company_id"
-                reference="companies"
-                link={false}
-              >
-                <CompanyAvatar width={20} height={20} />
-              </ReferenceField>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              <NumberField
-                source="amount"
-                options={{
-                  notation: "compact",
-                  style: "currency",
-                  currency,
-                  currencyDisplay: "narrowSymbol",
-                  minimumSignificantDigits: 3,
-                }}
-              />
-              {deal.category && ", "}
-              <SelectField
-                source="category"
-                choices={dealCategories}
-                optionText="label"
-                optionValue="value"
-              />
+              </div>
+            )}
+            <p className="text-sm font-medium text-blue-700 dark:text-blue-400 break-words">
+              {deal.name}
             </p>
-          </CardContent>
-        </Card>
-      </RecordContextProvider>
+            <div className="flex flex-wrap items-center gap-1 mt-1">
+              {deal.amount != null && (
+                <span className="text-xs mr-1">
+                  {formatAmount(deal.amount)}
+                </span>
+              )}
+              {contact?.tags?.length ? (
+                <RecordContextProvider value={contact}>
+                  <TagsList />
+                </RecordContextProvider>
+              ) : null}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };

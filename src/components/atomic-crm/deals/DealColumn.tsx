@@ -15,9 +15,9 @@ export const DealColumn = ({
   const totalAmount = deals.reduce((sum, deal) => sum + deal.amount, 0);
   const { dealStages, currency } = useConfigurationContext();
   return (
-    <div className="flex-1 pb-8">
-      <div className="flex flex-col items-center">
-        <h3 className="text-base font-medium">
+    <div className="w-64 shrink-0 pb-8">
+      <div className="flex flex-col items-center min-h-14 justify-end">
+        <h3 className="text-base font-medium text-center leading-tight">
           {findDealLabel(dealStages, stage)}
         </h3>
         <p className="text-sm text-muted-foreground">
