@@ -370,6 +370,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/properties/ShareVisit.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/properties/PropertyShow.tsx",
           "type": "registry:component"
         },
@@ -795,6 +799,10 @@
         },
         {
           "path": "src/components/atomic-crm/contacts/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/contacts/contactSources.ts",
           "type": "registry:component"
         },
         {

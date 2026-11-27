@@ -30,6 +30,7 @@ import { contactOptionText } from "../misc/ContactOption";
 import { DateTextInput } from "../misc/DateTextInput";
 import type { PropertyShare } from "../types";
 import { formatShareDate, getTodayISODate } from "./propertyUtils";
+import { ShareVisit } from "./ShareVisit";
 
 type ShareTarget =
   | { property_id: Identifier; contact_id?: never }
@@ -140,6 +141,7 @@ const ShareItem = ({
         {share.comment && (
           <p className="text-sm whitespace-pre-line mt-1">{share.comment}</p>
         )}
+        <ShareVisit share={share} />
       </div>
       <Button
         type="button"
@@ -229,6 +231,11 @@ const ShareDialog = ({
                 source="shared_at"
                 label="resources.property_shares.fields.shared_at"
                 validate={required()}
+                helperText={false}
+              />
+              <DateTextInput
+                source="visited_at"
+                label="resources.property_shares.fields.visited_at"
                 helperText={false}
               />
               <TextInput

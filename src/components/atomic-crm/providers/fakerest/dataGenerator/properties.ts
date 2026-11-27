@@ -77,5 +77,6 @@ export const generatePropertyShares = (db: Db): PropertyShare[] =>
       comment: datatype.boolean() ? lorem.sentence() : null,
       sales_id: random.arrayElement(db.sales).id,
       created_at: shared_at,
+      visited_at: datatype.boolean() ? shared_at.split("T")[0] : null,
     };
   });

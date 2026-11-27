@@ -10,6 +10,7 @@ import {
 
 import { defaultNoteStatuses } from "../../../root/defaultConfiguration";
 import { contactGender } from "../../../contacts/contactModel";
+import { CONTACT_SOURCES } from "../../../contacts/contactSources";
 import type { Company, Contact } from "../../../types";
 import type { Db } from "./types";
 import { randomDate, weightedBoolean } from "./utils";
@@ -106,6 +107,7 @@ export const generateContacts = (db: Db, size = 500): Required<Contact>[] => {
             .split("T")[0]
         : null,
       anniversary: null,
+      source: weightedBoolean(80) ? random.arrayElement(CONTACT_SOURCES) : null,
     };
   });
 };

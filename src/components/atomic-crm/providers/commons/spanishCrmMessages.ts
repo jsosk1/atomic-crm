@@ -92,6 +92,15 @@ export const spanishCrmMessages = {
         workplace: "Empresa / lugar de trabajo",
         birthday: "Fecha de nacimiento",
         anniversary: "Fecha de aniversario",
+        source: "Fuente",
+      },
+      sources: {
+        meta_ads: "Pauta Meta",
+        infocasas: "InfoCasas",
+        sign: "Cartel",
+        whatsapp: "WhatsApp directo",
+        referral: "Referido",
+        other: "Otro",
       },
       action: {
         add: "Agregar contacto",
@@ -430,6 +439,7 @@ export const spanishCrmMessages = {
         contact_id: "Contacto",
         shared_at: "Fecha",
         comment: "Comentario",
+        visited_at: "Fecha de visita",
       },
       action: {
         share: "Compartir",
@@ -441,6 +451,12 @@ export const spanishCrmMessages = {
       added: "Propiedad compartida",
       removed: "Registro quitado",
       confirm_remove: "¿Quitar este registro?",
+      visited: "Visitada el %{date}",
+      not_visited: "Sin visitar",
+      mark_visit: "Registrar visita",
+      edit_visit: "Editar visita",
+      clear_visit: "No la visitó",
+      visit_saved: "Visita guardada",
     },
     tags: {
       name: "Etiqueta |||| Etiquetas",

@@ -5,6 +5,7 @@ import type { Tag } from "../types";
 import { createEachRow } from "../dataImport/createEachRow";
 import { fetchRecordsWithCache } from "../dataImport/fetchRecordsWithCache";
 import { useCompanyResolver } from "../dataImport/useCompanyResolver";
+import { parseContactSource } from "./contactSources";
 
 export type ContactImportSchema = {
   first_name: string;
@@ -26,6 +27,7 @@ export type ContactImportSchema = {
   status: string;
   tags: string;
   linkedin_url: string;
+  source?: string;
 };
 
 export function useContactImport() {
@@ -86,6 +88,7 @@ export function useContactImport() {
             company: companyName,
             tags: tagNames,
             linkedin_url,
+            source,
           }) => {
             const email_jsonb = [
               { email: email_work, type: "Work" },
@@ -125,6 +128,7 @@ export function useContactImport() {
                 tags: tagList.map((tag) => tag.id),
                 sales_id: user?.identity?.id,
                 linkedin_url,
+                source: parseContactSource(source),
               },
             });
           },

@@ -11,12 +11,14 @@ import {
   Heart,
   Mail,
   MapPin,
+  Megaphone,
   Phone,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { translatePersonalInfoTypeLabel } from "./contactModel";
 import { formatShareDate } from "../properties/propertyUtils";
 import type { Contact } from "../types";
+import { CONTACT_SOURCES } from "./contactSources";
 
 export const ContactPersonalInfo = () => {
   const record = useRecordContext<Contact>();
@@ -40,6 +42,19 @@ export const ContactPersonalInfo = () => {
           />
         </SingleFieldList>
       </ArrayField>
+      {record.source && (
+        <PersonalInfoRow
+          icon={<Megaphone className="w-4 h-4 text-muted-foreground" />}
+          primary={
+            <span>
+              {translate("resources.contacts.fields.source")}:{" "}
+              {CONTACT_SOURCES.includes(record.source)
+                ? translate(`resources.contacts.sources.${record.source}`)
+                : record.source}
+            </span>
+          }
+        />
+      )}
       {record.workplace && (
         <PersonalInfoRow
           icon={<Briefcase className="w-4 h-4 text-muted-foreground" />}

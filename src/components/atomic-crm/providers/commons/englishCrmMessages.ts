@@ -90,6 +90,15 @@ export const englishCrmMessages = {
         workplace: "Company / workplace",
         birthday: "Birthday",
         anniversary: "Anniversary",
+        source: "Source",
+      },
+      sources: {
+        meta_ads: "Meta ads",
+        infocasas: "InfoCasas",
+        sign: "Sign",
+        whatsapp: "Direct WhatsApp",
+        referral: "Referral",
+        other: "Other",
       },
       action: {
         add: "Add contact",
@@ -426,6 +435,7 @@ export const englishCrmMessages = {
         contact_id: "Contact",
         shared_at: "Date",
         comment: "Comment",
+        visited_at: "Visit date",
       },
       action: {
         share: "Share",
@@ -437,6 +447,12 @@ export const englishCrmMessages = {
       added: "Property shared",
       removed: "Share removed",
       confirm_remove: "Remove this share?",
+      visited: "Visited on %{date}",
+      not_visited: "Not visited",
+      mark_visit: "Record visit",
+      edit_visit: "Edit visit",
+      clear_visit: "Not visited",
+      visit_saved: "Visit saved",
     },
     tags: {
       name: "Tag |||| Tags",

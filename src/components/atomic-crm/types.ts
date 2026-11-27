@@ -108,6 +108,7 @@ export type Contact = {
   workplace?: string | null;
   birthday?: string | null;
   anniversary?: string | null;
+  source?: string | null;
 } & Pick<RaRecord, "id">;
 
 export type ContactNote = {
@@ -178,6 +179,7 @@ export type PropertyShare = {
   comment?: string | null;
   sales_id?: Identifier | null;
   created_at: string;
+  visited_at?: string | null;
 } & Pick<RaRecord, "id">;
 
 export type Tag = {

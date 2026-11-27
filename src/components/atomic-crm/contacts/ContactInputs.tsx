@@ -13,11 +13,13 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { TextInput } from "@/components/admin/text-input";
 import { ArrayInput } from "@/components/admin/array-input";
 import { SimpleFormIterator } from "@/components/admin/simple-form-iterator";
+import { SelectInput } from "@/components/admin/select-input";
 
 import { DateTextInput } from "../misc/DateTextInput";
 import { StatusSelector } from "../notes";
 import type { Contact } from "../types";
 import { Avatar } from "./Avatar";
+import { useContactSourceChoices } from "./contactSources";
 
 export const ContactInputs = () => {
   const isMobile = useIsMobile();
@@ -152,11 +154,18 @@ const ContactPersonalInformationInputs = () => {
 
 const ContactMiscInputs = () => {
   const translate = useTranslate();
+  const sourceChoices = useContactSourceChoices();
   return (
     <div className="flex flex-col gap-4">
       <h6 className="text-lg font-semibold">
         {translate("resources.contacts.field_categories.misc")}
       </h6>
+      <SelectInput
+        source="source"
+        choices={sourceChoices}
+        emptyText="-"
+        helperText={false}
+      />
       <TextInput
         source="background"
         label={false}

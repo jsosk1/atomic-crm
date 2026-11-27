@@ -93,6 +93,15 @@ export const frenchCrmMessages = {
         workplace: "Entreprise / lieu de travail",
         birthday: "Date de naissance",
         anniversary: "Anniversaire",
+        source: "Source",
+      },
+      sources: {
+        meta_ads: "Publicité Meta",
+        infocasas: "InfoCasas",
+        sign: "Panneau",
+        whatsapp: "WhatsApp direct",
+        referral: "Recommandation",
+        other: "Autre",
       },
       action: {
         add: "Ajouter un contact",
@@ -431,6 +440,7 @@ export const frenchCrmMessages = {
         contact_id: "Contact",
         shared_at: "Date",
         comment: "Commentaire",
+        visited_at: "Date de visite",
       },
       action: {
         share: "Partager",
@@ -442,6 +452,12 @@ export const frenchCrmMessages = {
       added: "Propriété partagée",
       removed: "Partage retiré",
       confirm_remove: "Retirer ce partage ?",
+      visited: "Visité le %{date}",
+      not_visited: "Pas visité",
+      mark_visit: "Enregistrer la visite",
+      edit_visit: "Modifier la visite",
+      clear_visit: "Pas visité",
+      visit_saved: "Visite enregistrée",
     },
     tags: {
       name: "Étiquette |||| Étiquettes",

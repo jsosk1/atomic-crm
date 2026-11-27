@@ -54,7 +54,8 @@ create table public.contacts (
     city text,
     workplace text,
     birthday date,
-    anniversary date
+    anniversary date,
+    source text
 );
 
 create table public.contact_notes (
@@ -118,7 +119,8 @@ create table public.property_shares (
     shared_at date not null default current_date,
     comment text,
     sales_id bigint,
-    created_at timestamp with time zone not null default now()
+    created_at timestamp with time zone not null default now(),
+    visited_at date
 );
 
 create table public.deal_notes (

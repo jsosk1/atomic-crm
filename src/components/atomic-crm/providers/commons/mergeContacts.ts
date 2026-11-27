@@ -123,6 +123,7 @@ export const mergeContacts = async (
       phone_jsonb: mergedPhones,
       linkedin_url: winnerContact.linkedin_url || loserContact.linkedin_url,
       background: winnerContact.background ?? loserContact.background,
+      source: winnerContact.source ?? loserContact.source,
       has_newsletter:
         winnerContact.has_newsletter ?? loserContact.has_newsletter,
       first_seen: winnerContact.first_seen ?? loserContact.first_seen,
