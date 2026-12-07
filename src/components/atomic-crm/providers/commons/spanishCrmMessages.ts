@@ -194,6 +194,7 @@ export const spanishCrmMessages = {
     },
     deals: {
       name: "Oportunidad |||| Oportunidades",
+      no_amount: "Sin valor",
       fields: {
         name: "Nombre",
         description: "Descripción",
@@ -205,6 +206,7 @@ export const spanishCrmMessages = {
         stage: "Etapa",
       },
       action: {
+        rename: "Cambiar título",
         back_to_deal: "Volver a la oportunidad",
         create: "Crear oportunidad",
         new: "Nueva oportunidad",

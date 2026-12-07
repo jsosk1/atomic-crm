@@ -191,6 +191,7 @@ export const englishCrmMessages = {
     },
     deals: {
       name: "Deal |||| Deals",
+      no_amount: "No amount",
       fields: {
         name: "Name",
         description: "Description",
@@ -202,6 +203,7 @@ export const englishCrmMessages = {
         stage: "Stage",
       },
       action: {
+        rename: "Rename",
         back_to_deal: "Back to deal",
         create: "Create deal",
         new: "New Deal",

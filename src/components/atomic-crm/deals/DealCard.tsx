@@ -1,9 +1,10 @@
 import { Draggable } from "@hello-pangea/dnd";
 import { format } from "date-fns";
-import { useGetManyAggregate, useRedirect } from "ra-core";
+import { useGetManyAggregate, useRedirect, useTranslate } from "ra-core";
 import { Card, CardContent } from "@/components/ui/card";
 
 import type { Contact, Deal, Tag } from "../types";
+import { EditableDealTitle } from "./EditableDealTitle";
 import { useFormatDealAmount } from "./useFormatDealAmount";
 
 export const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
@@ -28,6 +29,7 @@ export const DealCardContent = ({
   deal: Deal;
 }) => {
   const redirect = useRedirect();
+  const translate = useTranslate();
   const formatAmount = useFormatDealAmount();
   const contactId = deal.contact_ids?.[0];
   const { data: contacts } = useGetManyAggregate<Contact>(
@@ -37,7 +39,8 @@ export const DealCardContent = ({
   );
   const contact = contacts?.[0];
   const handleClick = () => {
-    redirect(`/deals/${deal.id}/show`, undefined, undefined, undefined, {
+    // Open the deal straight in its edit form
+    redirect(`/deals/${deal.id}`, undefined, undefined, undefined, {
       _scrollToTop: false,
     });
   };
@@ -58,7 +61,8 @@ export const DealCardContent = ({
         }`}
       >
         <CardContent className="px-3">
-          <div className="min-w-0">
+          <div className="min-w-0 flex flex-col gap-1">
+            <EditableDealTitle deal={deal} />
             {contact && (
               <div className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
                 <span className="truncate">
@@ -71,17 +75,22 @@ export const DealCardContent = ({
                 )}
               </div>
             )}
-            <p className="text-sm font-medium text-blue-700 dark:text-blue-400 break-words">
-              {deal.name}
-            </p>
-            <div className="flex flex-wrap items-center gap-1 mt-1">
-              {deal.amount != null && (
-                <span className="text-xs mr-1">
-                  {formatAmount(deal.amount)}
-                </span>
-              )}
-              {contact?.tags?.length ? <DealTags ids={contact.tags} /> : null}
-            </div>
+            {contact?.tags?.length ? (
+              <div className="flex flex-wrap items-center gap-1">
+                <DealTags ids={contact.tags} />
+              </div>
+            ) : null}
+            <span
+              className={
+                deal.amount != null
+                  ? "text-sm font-semibold"
+                  : "text-xs text-muted-foreground"
+              }
+            >
+              {deal.amount != null
+                ? formatAmount(deal.amount)
+                : translate("resources.deals.no_amount")}
+            </span>
           </div>
         </CardContent>
       </Card>

@@ -195,6 +195,7 @@ export const frenchCrmMessages = {
     },
     deals: {
       name: "Affaire |||| Affaires",
+      no_amount: "Sans montant",
       fields: {
         name: "Nom",
         description: "Description",
@@ -206,6 +207,7 @@ export const frenchCrmMessages = {
         stage: "Étape",
       },
       action: {
+        rename: "Renommer",
         back_to_deal: "Retour à l'affaire",
         create: "Créer une affaire",
         new: "Nouvelle affaire",
