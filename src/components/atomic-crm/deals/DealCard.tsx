@@ -1,14 +1,9 @@
 import { Draggable } from "@hello-pangea/dnd";
 import { format } from "date-fns";
-import {
-  RecordContextProvider,
-  useGetManyAggregate,
-  useRedirect,
-} from "ra-core";
+import { useGetManyAggregate, useRedirect } from "ra-core";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { TagsList } from "../contacts/TagsList";
-import type { Contact, Deal } from "../types";
+import type { Contact, Deal, Tag } from "../types";
 import { useFormatDealAmount } from "./useFormatDealAmount";
 
 export const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
@@ -85,15 +80,29 @@ export const DealCardContent = ({
                   {formatAmount(deal.amount)}
                 </span>
               )}
-              {contact?.tags?.length ? (
-                <RecordContextProvider value={contact}>
-                  <TagsList />
-                </RecordContextProvider>
-              ) : null}
+              {contact?.tags?.length ? <DealTags ids={contact.tags} /> : null}
             </div>
           </div>
         </CardContent>
       </Card>
     </div>
+  );
+};
+
+/** Compact contact tags that wrap inside the card instead of overflowing it. */
+const DealTags = ({ ids }: { ids: Tag["id"][] }) => {
+  const { data: tags } = useGetManyAggregate<Tag>("tags", { ids });
+  return (
+    <>
+      {tags?.map((tag) => (
+        <span
+          key={tag.id}
+          className="rounded px-1.5 text-[11px] leading-4 text-black"
+          style={{ backgroundColor: tag.color }}
+        >
+          {tag.name}
+        </span>
+      ))}
+    </>
   );
 };
