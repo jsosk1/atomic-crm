@@ -34,10 +34,10 @@ import generateData from "./dataGenerator";
 import type { Db } from "./dataGenerator/types";
 import { withSupabaseFilterAdapter } from "./internal/supabaseAdapter";
 import {
-  ALL_CONTACTS,
-  getDealsByContactTag,
-  hasDealTagFilter,
-} from "../commons/dealTagFilter";
+  ALL_RECORDS,
+  getDealsByContact,
+  hasDealContactFilter,
+} from "../commons/dealContactFilters";
 
 const TASK_MARKED_AS_DONE = "TASK_MARKED_AS_DONE";
 const TASK_MARKED_AS_UNDONE = "TASK_MARKED_AS_UNDONE";
@@ -200,16 +200,30 @@ export const createDataProvider = ({
         return { data: all.slice(start, start + perPage), total: all.length };
       }
       // Filters arrive already translated to FakeRest syntax by the adapter
-      if (resource === "deals" && hasDealTagFilter(params)) {
-        return getDealsByContactTag(
+      if (resource === "deals" && hasDealContactFilter(params)) {
+        const listIds = async (
+          listResource: string,
+          filter: Record<string, unknown>,
+          idField: string,
+        ) => {
+          const { data } = await baseDataProvider.getList(listResource, {
+            filter,
+            pagination: ALL_RECORDS,
+            sort: { field: "id", order: "ASC" },
+          });
+          return data.map((record) => record[idField]);
+        };
+        return getDealsByContact(
           params,
-          async (tagId) => {
-            const { data } = await baseDataProvider.getList("contacts", {
-              filter: { tags_inc: [tagId] },
-              pagination: ALL_CONTACTS,
-              sort: { field: "id", order: "ASC" },
-            });
-            return data.map((contact) => contact.id);
+          {
+            contact_tag: (tagId) =>
+              listIds("contacts", { tags_inc: [tagId] }, "id"),
+            contact_property: (propertyId) =>
+              listIds(
+                "property_shares",
+                { property_id_eq: propertyId },
+                "contact_id",
+              ),
           },
           (filter, contactIds) =>
             baseDataProvider.getList("deals", {

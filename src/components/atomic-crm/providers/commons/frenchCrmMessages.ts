@@ -218,6 +218,7 @@ export const frenchCrmMessages = {
       filters: {
         only_mine: "Seulement les affaires que je gère",
         tag: "Étiquette",
+        property: "Bien",
       },
       archived: {
         action: "Archiver",

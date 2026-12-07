@@ -18,10 +18,10 @@ import type {
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { ATTACHMENTS_BUCKET } from "../commons/attachments";
 import {
-  ALL_CONTACTS,
-  getDealsByContactTag,
-  hasDealTagFilter,
-} from "../commons/dealTagFilter";
+  ALL_RECORDS,
+  getDealsByContact,
+  hasDealContactFilter,
+} from "../commons/dealContactFilters";
 import { getIsInitialized } from "./authProvider";
 import { getSupabaseClient } from "./supabase";
 
@@ -79,16 +79,30 @@ const getDataProviderWithCustomMethods = () => {
         };
       }
 
-      if (resource === "deals" && hasDealTagFilter(params)) {
-        return getDealsByContactTag(
+      if (resource === "deals" && hasDealContactFilter(params)) {
+        const listIds = async (
+          listResource: string,
+          filter: Record<string, unknown>,
+          idField: string,
+        ) => {
+          const { data } = await baseDataProvider.getList(listResource, {
+            filter,
+            pagination: ALL_RECORDS,
+            sort: { field: "id", order: "ASC" },
+          });
+          return data.map((record) => record[idField]);
+        };
+        return getDealsByContact(
           params,
-          async (tagId) => {
-            const { data } = await baseDataProvider.getList("contacts", {
-              filter: { "tags@cs": `{${tagId}}` },
-              pagination: ALL_CONTACTS,
-              sort: { field: "id", order: "ASC" },
-            });
-            return data.map((contact) => contact.id);
+          {
+            contact_tag: (tagId) =>
+              listIds("contacts", { "tags@cs": `{${tagId}}` }, "id"),
+            contact_property: (propertyId) =>
+              listIds(
+                "property_shares",
+                { "property_id@eq": propertyId },
+                "contact_id",
+              ),
           },
           (filter, contactIds) =>
             baseDataProvider.getList("deals", {
@@ -401,6 +415,13 @@ const lifeCycleCallbacks: ResourceCallbacks[] = [
     resource: "deals",
     beforeGetList: async (params) => {
       return applyFullTextSearch(["name", "category", "description"])(params);
+    },
+  },
+  {
+    // Lets the funnel's tag filter search tags by name
+    resource: "tags",
+    beforeGetList: async (params) => {
+      return applyFullTextSearch(["name"])(params);
     },
   },
   {

@@ -217,6 +217,7 @@ export const spanishCrmMessages = {
       filters: {
         only_mine: "Solo las mías",
         tag: "Etiqueta",
+        property: "Propiedad",
       },
       archived: {
         action: "Archivar",

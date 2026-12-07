@@ -30,47 +30,97 @@ describe("fakerest dataProvider", () => {
     expect(contacts.map((c) => c.last_seen)).toEqual([lastSeen, lastSeen]);
   });
 
-  it("lists only the deals whose displayed contact carries the filtered tag", async () => {
-    // Arrange
-    const dataProvider = createDataProvider({
-      db: {
-        tags: [
-          { id: 1, name: "vip", color: "#fff" },
-          { id: 2, name: "lead", color: "#000" },
-        ],
-        contacts: [
-          { id: 1, first_name: "Ann", tags: [1] },
-          { id: 2, first_name: "Bob", tags: [2] },
-        ],
-        deals: [
-          { id: 1, name: "Ann deal", contact_ids: [1], archived_at: null },
-          { id: 2, name: "Bob deal", contact_ids: [2], archived_at: null },
-          { id: 3, name: "Ann first", contact_ids: [1, 2], archived_at: null },
-          { id: 5, name: "Bob first", contact_ids: [2, 1], archived_at: null },
-          { id: 4, name: "Archived", contact_ids: [1], archived_at: "2024" },
-        ],
-      } as unknown as Db,
-      latency: 0,
-      silent: true,
-    });
-    const listDeals = (filter: Record<string, unknown>) =>
-      dataProvider.getList("deals", {
-        filter: { "archived_at@is": null, ...filter },
-        pagination: { page: 1, perPage: 100 },
-        sort: { field: "id", order: "ASC" },
+  describe("funnel filters on the deal's displayed contact", () => {
+    // Ann and Cleo are tagged "vip"; property 10 was shown to Ann and Bob.
+    // A deal is matched on its first contact, the one shown on its card.
+    const buildDealLister = () => {
+      const dataProvider = createDataProvider({
+        db: {
+          tags: [
+            { id: 1, name: "vip", color: "#fff" },
+            { id: 2, name: "lead", color: "#000" },
+          ],
+          contacts: [
+            { id: 1, first_name: "Ann", tags: [1] },
+            { id: 2, first_name: "Bob", tags: [2] },
+            { id: 3, first_name: "Cleo", tags: [1] },
+          ],
+          property_shares: [
+            { id: 1, property_id: 10, contact_id: 1 },
+            { id: 2, property_id: 10, contact_id: 2 },
+            { id: 3, property_id: 20, contact_id: 3 },
+          ],
+          deals: [
+            { id: 1, name: "Ann deal", contact_ids: [1], archived_at: null },
+            { id: 2, name: "Bob deal", contact_ids: [2], archived_at: null },
+            {
+              id: 3,
+              name: "Ann first",
+              contact_ids: [1, 2],
+              archived_at: null,
+            },
+            {
+              id: 4,
+              name: "Bob first",
+              contact_ids: [2, 1],
+              archived_at: null,
+            },
+            { id: 5, name: "Cleo deal", contact_ids: [3], archived_at: null },
+            { id: 6, name: "Archived", contact_ids: [1], archived_at: "2024" },
+          ],
+        } as unknown as Db,
+        latency: 0,
+        silent: true,
       });
+      return async (filter: Record<string, unknown>) => {
+        const { data, total } = await dataProvider.getList("deals", {
+          filter: { "archived_at@is": null, ...filter },
+          pagination: { page: 1, perPage: 100 },
+          sort: { field: "id", order: "ASC" },
+        });
+        return { names: data.map((deal) => deal.name), total };
+      };
+    };
 
-    // Act
-    const vipDeals = await listDeals({ contact_tag: 1 });
-    const unusedTagDeals = await listDeals({ contact_tag: 99 });
+    it("lists only the deals whose contact carries the tag", async () => {
+      const listDeals = buildDealLister();
 
-    // Assert
-    expect(vipDeals.data.map((deal) => deal.name)).toEqual([
-      "Ann deal",
-      "Ann first",
-    ]);
-    expect(vipDeals.total).toBe(2);
-    expect(unusedTagDeals).toEqual({ data: [], total: 0 });
+      const result = await listDeals({ contact_tag: 1 });
+
+      expect(result).toEqual({
+        names: ["Ann deal", "Ann first", "Cleo deal"],
+        total: 3,
+      });
+    });
+
+    it("lists only the deals whose contact was shown the property", async () => {
+      const listDeals = buildDealLister();
+
+      const result = await listDeals({ contact_property: 10 });
+
+      expect(result).toEqual({
+        names: ["Ann deal", "Bob deal", "Ann first", "Bob first"],
+        total: 4,
+      });
+    });
+
+    it("requires both the tag and the property when both are chosen", async () => {
+      const listDeals = buildDealLister();
+
+      const result = await listDeals({ contact_tag: 1, contact_property: 10 });
+
+      expect(result).toEqual({ names: ["Ann deal", "Ann first"], total: 2 });
+    });
+
+    it("lists no deals when no contact matches", async () => {
+      const listDeals = buildDealLister();
+
+      const unusedTag = await listDeals({ contact_tag: 99 });
+      const unsharedProperty = await listDeals({ contact_property: 99 });
+
+      expect(unusedTag).toEqual({ names: [], total: 0 });
+      expect(unsharedProperty).toEqual({ names: [], total: 0 });
+    });
   });
 
   it("ignores unknown ids when getting many tags", async () => {

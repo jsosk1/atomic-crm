@@ -214,6 +214,7 @@ export const englishCrmMessages = {
       filters: {
         only_mine: "Only deals I manage",
         tag: "Tag",
+        property: "Property",
       },
       archived: {
         action: "Archive",
