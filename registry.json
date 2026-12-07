@@ -350,6 +350,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/providers/commons/dealTagFilter.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/providers/commons/canAccess.ts",
           "type": "registry:component"
         },
@@ -655,6 +659,10 @@
         },
         {
           "path": "src/components/atomic-crm/deals/EditableDealTitle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/deals/DealTagInput.tsx",
           "type": "registry:component"
         },
         {
