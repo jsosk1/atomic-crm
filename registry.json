@@ -654,6 +654,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/deals/EditableDealTitle.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/deals/DealShowMobile.tsx",
           "type": "registry:component"
         },
