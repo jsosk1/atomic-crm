@@ -58,3 +58,5 @@ node_modules/
 
 *.lock
  
+# Vitest browser-mode attachments (test run output)
+.vitest/
