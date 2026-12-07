@@ -17,6 +17,11 @@ import type {
 } from "../../types";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { ATTACHMENTS_BUCKET } from "../commons/attachments";
+import {
+  ALL_CONTACTS,
+  getDealsByContactTag,
+  hasDealTagFilter,
+} from "../commons/dealTagFilter";
 import { getIsInitialized } from "./authProvider";
 import { getSupabaseClient } from "./supabase";
 
@@ -72,6 +77,25 @@ const getDataProviderWithCustomMethods = () => {
           })),
           total,
         };
+      }
+
+      if (resource === "deals" && hasDealTagFilter(params)) {
+        return getDealsByContactTag(
+          params,
+          async (tagId) => {
+            const { data } = await baseDataProvider.getList("contacts", {
+              filter: { "tags@cs": `{${tagId}}` },
+              pagination: ALL_CONTACTS,
+              sort: { field: "id", order: "ASC" },
+            });
+            return data.map((contact) => contact.id);
+          },
+          (filter, contactIds) =>
+            baseDataProvider.getList("deals", {
+              ...params,
+              filter: { ...filter, "contact_ids@ov": `{${contactIds}}` },
+            }),
+        );
       }
 
       return baseDataProvider.getList(resource, params);

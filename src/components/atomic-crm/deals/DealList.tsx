@@ -19,6 +19,7 @@ import { DealEdit } from "./DealEdit";
 import { DealEmpty } from "./DealEmpty";
 import { DealListContent } from "./DealListContent";
 import { DealShow } from "./DealShow";
+import { DealTagInput } from "./DealTagInput";
 import { OnlyMineInput } from "./OnlyMineInput";
 
 const DealList = () => {
@@ -43,6 +44,7 @@ const DealList = () => {
         optionValue="value"
       />
     </WrapperField>,
+    <DealTagInput alwaysOn />,
     ...(isPending
       ? []
       : [
